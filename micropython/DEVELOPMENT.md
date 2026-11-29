@@ -63,7 +63,7 @@ The upload script will auto-detect your ESP32 port, but you can also set it manu
 
 #### Step-by-step procedure (ampy)
 
-The files to upload are: `wifi.dat`, `solar_flare_alert.py`, `wifi_manager.py`, `rainbow2.py`, and `boot.py`.
+The current program is 2026.11. Upload `version.py`, `wifi_setup.py`, `solar_flare_alert.py`, `rainbow2.py`, and `boot.py`. A numbered release is made with `tools/cut_release.py`, as described in `docs/releasing.md`. `wifi_manager.py` is the external library used by the 2025.03 program. It is not part of 2026.11.
 
 **Important:** Always upload `boot.py` **last**, because it may auto-start the program on import. Upload `wifi.dat` **first** so credentials are available.
 
@@ -83,14 +83,14 @@ The files to upload are: `wifi.dat`, `solar_flare_alert.py`, `wifi_manager.py`, 
 
 4. **Upload all files** (boot.py last):
    ```bash
-   cd micropython && ampy --port /dev/cu.usbserial-0001 put wifi.dat && ampy --port /dev/cu.usbserial-0001 put solar_flare_alert.py && ampy --port /dev/cu.usbserial-0001 put wifi_manager.py && ampy --port /dev/cu.usbserial-0001 put rainbow2.py && ampy --port /dev/cu.usbserial-0001 put boot.py
+   cd micropython && ampy --port /dev/cu.usbserial-0001 put version.py && ampy --port /dev/cu.usbserial-0001 put wifi_setup.py && ampy --port /dev/cu.usbserial-0001 put solar_flare_alert.py && ampy --port /dev/cu.usbserial-0001 put rainbow2.py && ampy --port /dev/cu.usbserial-0001 put boot.py
    ```
 
 ##### If the board is idle (no auto-start)
 
 Just upload directly:
 ```bash
-cd micropython && ampy --port /dev/cu.usbserial-0001 put wifi.dat && ampy --port /dev/cu.usbserial-0001 put solar_flare_alert.py && ampy --port /dev/cu.usbserial-0001 put wifi_manager.py && ampy --port /dev/cu.usbserial-0001 put rainbow2.py && ampy --port /dev/cu.usbserial-0001 put boot.py
+cd micropython && ampy --port /dev/cu.usbserial-0001 put version.py && ampy --port /dev/cu.usbserial-0001 put wifi_setup.py && ampy --port /dev/cu.usbserial-0001 put solar_flare_alert.py && ampy --port /dev/cu.usbserial-0001 put rainbow2.py && ampy --port /dev/cu.usbserial-0001 put boot.py
 ```
 
 ##### Verify uploaded files
@@ -148,9 +148,11 @@ led.duty(1023)  # Full brightness
 ```
 micropython/
 ├── boot.py                 # Auto-runs on ESP32 boot
-├── solar_flare_alert.py   # Main program
-├── wifi_manager.py        # WiFi connection manager
-├── rainbow2.py           # Color table for LED strip mode
+├── version.py              # Program version, YYYY.MM
+├── solar_flare_alert.py    # Main program
+├── wifi_setup.py           # Setup page, from 2026.11
+├── wifi_manager.py         # External library, used by 2025.03
+├── rainbow2.py             # Color table for LED strip mode
 ├── upload_to_esp32.py    # Upload script
 ├── DEVELOPMENT.md        # This file
 └── SETUP_ESP32.md        # Initial setup guide

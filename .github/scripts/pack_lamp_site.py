@@ -45,6 +45,8 @@ def main():
     for path in sorted(versions.rglob("*")):
         if not path.is_file():
             continue
+        if "__pycache__" in path.parts or path.suffix == ".pyc":
+            continue
         if path.suffix != ".py" or path.name == "wifi_manager.py":
             fail(f"refusing {path.relative_to(source)}")
         relative = path.relative_to(source)

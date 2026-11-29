@@ -1,0 +1,39 @@
+# A tag vYYYY.MM publishes the catalog entry of that month.
+# The tag does not build a new program. The program was frozen before the tag.
+
+name: Software release
+
+on:
+  push:
+    tags:
+      - "v[0-9][0-9][0-9][0-9].[0-9][0-9]"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check the tag against the catalog
+        id: catalog
+        run: |
+          kind=$(python3 tools/cut_release.py --check-tag "${GITHUB_REF_NAME}")
+          echo "kind=${kind}" >> "${GITHUB_OUTPUT}"
+      - name: Write the release notes
+        run: python3 tools/cut_release.py --notes-for "${GITHUB_REF_NAME}" > "${RUNNER_TEMP}/notes.md"
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ steps.catalog.outputs.kind }}" = "latest" ]; then
+            latest_flag=--latest
+          else
+            latest_flag=--latest=false
+          fi
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "Solar Flare Alert ${GITHUB_REF_NAME#v}" \
+            --notes-file "${RUNNER_TEMP}/notes.md" \
+            "${latest_flag}"

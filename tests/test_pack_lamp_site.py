@@ -52,6 +52,16 @@ class PackLampSiteTest(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("exactly one latest", result.stderr + result.stdout)
 
+    def test_a_bytecode_cache_is_not_a_program_file(self):
+        with tempfile.TemporaryDirectory() as source, tempfile.TemporaryDirectory() as dest:
+            shutil.copytree(TOOLS, source, dirs_exist_ok=True)
+            cache = Path(source) / "versions" / "2026.11" / "__pycache__"
+            cache.mkdir()
+            (cache / "wifi_setup.cpython-315.pyc").write_bytes(b"\x00")
+            result = pack(source, dest)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertFalse((Path(dest) / "versions" / "2026.11" / "__pycache__").exists())
+
     def test_wifi_manager_cannot_be_published_as_a_program(self):
         with tempfile.TemporaryDirectory() as source, tempfile.TemporaryDirectory() as dest:
             shutil.copytree(TOOLS, source, dirs_exist_ok=True)
