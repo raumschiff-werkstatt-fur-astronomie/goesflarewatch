@@ -13,7 +13,7 @@ TEXT = {
         "lang_other": "de",
         "title": "Solar Flare Alert",
         "intro": "The lamp is not connected to the Wi-Fi, so the light keeps blinking. Choose the network it should join.",
-        "only_lamp": "You are connected to the lamp. This network has no password.",
+        "only_lamp": "You are connected to the lamp.",
         "password": "Password",
         "join": "Join this network",
         "scan": "Scan again",
@@ -26,6 +26,7 @@ TEXT = {
         "unknown": "The lamp can no longer see that network. Scan again.",
         "bad": "The name or the password contains a character the lamp cannot store.",
         "need_password": "This network needs a password.",
+        "wrong_password": "The password for {ssid} is incorrect. Please try again.",
         "refuse": "The lamp cannot join {ssid}. It asks for a username while connecting. Nothing was saved.",
         "failed": "The lamp could not join {ssid}. Check the password, then try again.",
         "joined": "The lamp has joined {ssid}. It will restart. The light blinks once more, then it stays on. You can leave the Wi-Fi network Solar Flare Alert and return to your own.",
@@ -35,7 +36,7 @@ TEXT = {
         "lang_other": "en",
         "title": "Sonneneruptionsalarm",
         "intro": "Die Lampe ist nicht mit dem WLAN verbunden, deshalb blinkt das Licht. Wählen Sie das Netzwerk, dem sie beitreten soll.",
-        "only_lamp": "Sie sind mit der Lampe verbunden. Dieses Netzwerk hat kein Passwort.",
+        "only_lamp": "Sie sind mit der Lampe verbunden.",
         "password": "Passwort",
         "join": "Diesem Netzwerk beitreten",
         "scan": "Erneut suchen",
@@ -48,6 +49,7 @@ TEXT = {
         "unknown": "Die Lampe sieht dieses Netzwerk nicht mehr. Suchen Sie erneut.",
         "bad": "Der Name oder das Passwort enthält ein Zeichen, das die Lampe nicht speichern kann.",
         "need_password": "Dieses Netzwerk braucht ein Passwort.",
+        "wrong_password": "Das Passwort für {ssid} ist falsch. Bitte versuchen Sie es erneut.",
         "refuse": "Die Lampe kann {ssid} nicht beitreten. Es verlangt beim Verbinden einen Benutzernamen. Es wurde nichts gespeichert.",
         "failed": "Die Lampe konnte {ssid} nicht beitreten. Prüfen Sie das Passwort und versuchen Sie es erneut.",
         "joined": "Die Lampe ist {ssid} beigetreten. Sie startet neu. Das Licht blinkt noch einmal, danach leuchtet es dauerhaft. Sie können das WLAN Solar Flare Alert verlassen und zu Ihrem eigenen Netzwerk zurückkehren.",
@@ -187,10 +189,15 @@ def portal_page(networks, lang):
     password = ""
     if selectable:
         password = (
-            "<p><label>%s<br><input name=\"password\" type=\"password\" "
-            "autocomplete=\"off\" style=\"font-size:18px;width:18rem\"></label></p>"
+            "<p><label><strong>%s</strong><br><input name=\"password\" type=\"password\" "
+            "autocomplete=\"off\" placeholder=\"%s\" "
+            "style=\"font-size:18px;width:18rem;padding:0.45rem;border:2px solid #0b57d0;border-radius:6px;background:#f5f9ff\"></label></p>"
             "<p><button type=\"submit\" style=\"font-size:18px;padding:0.6rem 1rem\">%s</button></p>"
-        ) % (html_escape(words["password"]), html_escape(words["join"]))
+        ) % (
+            html_escape(words["password"]),
+            html_escape(words["password"]),
+            html_escape(words["join"]),
+        )
     body = (
         "<p>%s</p><p>%s</p>"
         "<form method=\"post\" action=\"/configure\">"

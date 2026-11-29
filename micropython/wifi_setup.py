@@ -13,7 +13,7 @@ TEXT = {
         "lang_other": "de",
         "title": "Solar Flare Alert",
         "intro": "The lamp is not connected to the Wi-Fi, so the light keeps blinking. Choose the network it should join.",
-        "only_lamp": "You are connected to the lamp. This network has no password.",
+        "only_lamp": "You are connected to the lamp.",
         "password": "Password",
         "join": "Join this network",
         "scan": "Scan again",
@@ -26,16 +26,19 @@ TEXT = {
         "unknown": "The lamp can no longer see that network. Scan again.",
         "bad": "The name or the password contains a character the lamp cannot store.",
         "need_password": "This network needs a password.",
+        "wrong_password": "The password for {ssid} is incorrect. Please try again.",
         "refuse": "The lamp cannot join {ssid}. It asks for a username while connecting. Nothing was saved.",
         "failed": "The lamp could not join {ssid}. Check the password, then try again.",
         "joined": "The lamp has joined {ssid}. It will restart. The light blinks once more, then it stays on. You can leave the Wi-Fi network Solar Flare Alert and return to your own.",
+        "connecting": "Connecting to {ssid}. Please wait...",
+        "connecting_hint": "This can take up to about 20 seconds.",
     },
     "de": {
         "lang_link": "English",
         "lang_other": "en",
         "title": "Sonneneruptionsalarm",
         "intro": "Die Lampe ist nicht mit dem WLAN verbunden, deshalb blinkt das Licht. Wählen Sie das Netzwerk, dem sie beitreten soll.",
-        "only_lamp": "Sie sind mit der Lampe verbunden. Dieses Netzwerk hat kein Passwort.",
+        "only_lamp": "Sie sind mit der Lampe verbunden.",
         "password": "Passwort",
         "join": "Diesem Netzwerk beitreten",
         "scan": "Erneut suchen",
@@ -48,9 +51,12 @@ TEXT = {
         "unknown": "Die Lampe sieht dieses Netzwerk nicht mehr. Suchen Sie erneut.",
         "bad": "Der Name oder das Passwort enthält ein Zeichen, das die Lampe nicht speichern kann.",
         "need_password": "Dieses Netzwerk braucht ein Passwort.",
+        "wrong_password": "Das Passwort für {ssid} ist falsch. Bitte versuchen Sie es erneut.",
         "refuse": "Die Lampe kann {ssid} nicht beitreten. Es verlangt beim Verbinden einen Benutzernamen. Es wurde nichts gespeichert.",
         "failed": "Die Lampe konnte {ssid} nicht beitreten. Prüfen Sie das Passwort und versuchen Sie es erneut.",
         "joined": "Die Lampe ist {ssid} beigetreten. Sie startet neu. Das Licht blinkt noch einmal, danach leuchtet es dauerhaft. Sie können das WLAN Solar Flare Alert verlassen und zu Ihrem eigenen Netzwerk zurückkehren.",
+        "connecting": "Verbindung mit {ssid} wird aufgebaut. Bitte warten...",
+        "connecting_hint": "Das kann bis zu etwa 20 Sekunden dauern.",
     },
 }
 
@@ -187,10 +193,15 @@ def portal_page(networks, lang):
     password = ""
     if selectable:
         password = (
-            "<p><label>%s<br><input name=\"password\" type=\"password\" "
-            "autocomplete=\"off\" style=\"font-size:18px;width:18rem\"></label></p>"
+            "<p><label><strong>%s</strong><br><input name=\"password\" type=\"password\" "
+            "autocomplete=\"off\" placeholder=\"%s\" "
+            "style=\"font-size:18px;width:18rem;padding:0.45rem;border:2px solid #0b57d0;border-radius:6px;background:#f5f9ff\"></label></p>"
             "<p><button type=\"submit\" style=\"font-size:18px;padding:0.6rem 1rem\">%s</button></p>"
-        ) % (html_escape(words["password"]), html_escape(words["join"]))
+        ) % (
+            html_escape(words["password"]),
+            html_escape(words["password"]),
+            html_escape(words["join"]),
+        )
     body = (
         "<p>%s</p><p>%s</p>"
         "<form method=\"post\" action=\"/configure\">"
@@ -218,6 +229,27 @@ def message_page(lang, key, ssid=""):
     body = "<p>%s</p>" % text
     if key != "joined":
         body += "<p><a href=\"/?lang=%s\">%s</a></p>" % (lang, html_escape(words["scan"]))
+    return _page(lang, body)
+
+
+def waiting_page(lang, ssid):
+    words = TEXT[lang if lang in TEXT else "en"]
+    lang = lang if lang in TEXT else "en"
+    safe_ssid = html_escape(ssid)
+    body = (
+        "<p>%s</p>"
+        "<p>%s</p>"
+        "<p><span style=\"display:inline-block;width:1.2rem;height:1.2rem;border:0.2rem solid #ccc;"
+        "border-top-color:#333;border-radius:50%%;animation:spin 1s linear infinite;\"></span></p>"
+        "<style>@keyframes spin{to{transform:rotate(360deg);}}</style>"
+        "<script>"
+        "setTimeout(function(){window.location.href='/?status=1&lang=%s';}, 1600);"
+        "</script>"
+    ) % (
+        words["connecting"].replace("{ssid}", safe_ssid),
+        html_escape(words["connecting_hint"]),
+        lang,
+    )
     return _page(lang, body)
 
 
@@ -285,6 +317,9 @@ class WifiSetup:
         self.networks = []
         self.wlan_sta = None
         self.wlan_ap = None
+        self.pending_join = None
+        self.last_result = None
+        self.restart_at_ms = None
 
     def is_connected(self):
         return bool(self.wlan_sta and self.wlan_sta.isconnected())
@@ -400,7 +435,8 @@ class WifiSetup:
         print("If the phone does not open a page, go to http://" + AP_IP)
         while True:
             self._service_dns(dns)
-            if self.wlan_sta.isconnected():
+            self._advance_join()
+            if self.restart_at_ms is not None and self._time_reached(self.restart_at_ms):
                 self._finish(server, dns, machine)
                 return
             try:
@@ -498,6 +534,14 @@ class WifiSetup:
             path = path[1:]
         path = path.rstrip("/")
         lang = request_language(header, query)
+        if "status=1" in query:
+            if self.pending_join:
+                self._send(client, waiting_page(lang, self.pending_join["ssid"]))
+                return
+            if self.last_result:
+                key, ssid = self.last_result
+                self._send(client, message_page(lang, key, ssid))
+                return
         if path == "favicon.ico":
             self._send(client, b"", 204, "text/plain")
             return
@@ -518,11 +562,84 @@ class WifiSetup:
         if action in ("choose", "unknown", "bad", "need_password", "refuse"):
             self._send(client, message_page(lang, action, ssid))
             return
-        if not self._join(ssid, password):
-            self._send(client, message_page(lang, "failed", ssid))
+        self._start_join(ssid, password, lang)
+        self._send(client, waiting_page(lang, ssid))
+
+    def _now_ms(self):
+        return time.ticks_ms() if hasattr(time, "ticks_ms") else int(time.time() * 1000)
+
+    def _time_reached(self, deadline_ms):
+        if hasattr(time, "ticks_diff"):
+            return time.ticks_diff(self._now_ms(), deadline_ms) >= 0
+        return self._now_ms() >= deadline_ms
+
+    def _start_join(self, ssid, password, lang):
+        self.last_result = None
+        self.pending_join = {
+            "ssid": ssid,
+            "password": password,
+            "lang": lang if lang in TEXT else "en",
+            "deadline_ms": self._now_ms() + 20000,
+        }
+        try:
+            self.wlan_sta.disconnect()
+        except OSError:
+            pass
+        try:
+            self.wlan_sta.connect(ssid, password)
+        except OSError as error:
+            print("Connection failed:", error)
+            self.last_result = ("failed", ssid)
+            self.pending_join = None
+
+    def _advance_join(self):
+        if not self.pending_join:
             return
-        self._write_saved(ssid, password)
-        self._send(client, message_page(lang, "joined", ssid))
+        ssid = self.pending_join["ssid"]
+        password = self.pending_join["password"]
+        status = None
+        try:
+            status = self.wlan_sta.status()
+        except Exception:
+            status = None
+
+        wrong_password_code = getattr(type(self.wlan_sta), "STAT_WRONG_PASSWORD", -3)
+        no_ap_code = getattr(type(self.wlan_sta), "STAT_NO_AP_FOUND", -2)
+        connect_fail_code = getattr(type(self.wlan_sta), "STAT_CONNECT_FAIL", -1)
+
+        if status == wrong_password_code:
+            print("Connection failed: wrong password")
+            try:
+                self.wlan_sta.disconnect()
+            except OSError:
+                pass
+            self.last_result = ("wrong_password", ssid)
+            self.pending_join = None
+            return
+        if status in (no_ap_code, connect_fail_code):
+            print("Connection failed!")
+            try:
+                self.wlan_sta.disconnect()
+            except OSError:
+                pass
+            self.last_result = ("failed", ssid)
+            self.pending_join = None
+            return
+
+        if self.wlan_sta.isconnected():
+            self._write_saved(ssid, password)
+            self.last_result = ("joined", ssid)
+            self.pending_join = None
+            self.restart_at_ms = self._now_ms() + 8000
+            return
+        if self._time_reached(self.pending_join["deadline_ms"]):
+            print("Connection failed!")
+            try:
+                self.wlan_sta.disconnect()
+            except OSError:
+                pass
+            self.last_result = ("failed", ssid)
+            self.pending_join = None
 
     def _send(self, client, body, status=200, content_type="text/html; charset=utf-8"):
         if isinstance(body, str):
