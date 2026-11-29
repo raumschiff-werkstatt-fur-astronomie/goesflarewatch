@@ -1,0 +1,15 @@
+/* The theme keeps table cells on one line, which adds a horizontal slider.
+   Let the light table wrap instead. */
+.wy-table-responsive {
+    overflow: visible;
+}
+
+.wy-table-responsive table {
+    width: 100%;
+}
+
+.wy-table-responsive td,
+.wy-table-responsive th {
+    white-space: normal !important;
+    overflow-wrap: break-word;
+}

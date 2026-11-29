@@ -1,22 +1,17 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) Raumschiff 2025
-# This file is distributed under the same license as the Solar Flare Alert
-# Lamp package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Solar Flare Alert Lamp\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-11-29 06:47+0100\n"
-"PO-Revision-Date: 2025-12-23 00:00+0000\n"
+"PO-Revision-Date: 2026-11-29 15:50+0530\n"
 "Last-Translator: Auto-translated by assistant\n"
-"Language: de\n"
 "Language-Team: de <LL@li.org>\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
 #: ../../green_version.rst:2
@@ -37,57 +32,55 @@ msgstr "Drahtring in Steckdosenleiste eingelegt"
 
 #: ../../green_version.rst:13
 msgid ""
-"1. Insert the wire ring in the center of the socket strip and insert the "
-"LED into the ping-pong ball."
+"Insert the wire ring in the center of the socket strip and insert the LED "
+"into the ping-pong ball."
 msgstr ""
-"1. Stecken Sie den Drahtring in die Mitte der Steckdosenleiste und "
-"stecken Sie die LED in den Tischtennisball."
+"Stecken Sie den Drahtring in die Mitte der Steckdosenleiste und stecken Sie "
+"die LED in den Tischtennisball."
 
-#: ../../green_version.rst:16
+#: ../../green_version.rst:15
 msgid "LED placed inside ping-pong ball"
 msgstr "LED im Tischtennisball platziert"
 
-#: ../../green_version.rst:21
+#: ../../green_version.rst:20
 msgid ""
-"Plug the cables into the outer plugs of the socket strip. Ensure the "
-"**black cable is on the left side** when viewed from the perspective of "
-"the ESP32."
+"Plug the cables into the outer plugs of the socket strip. Ensure the **black"
+" cable is on the left side** when viewed from the perspective of the ESP32."
 msgstr ""
-"Stecken Sie die Kabel in die äusseren Stecker der Steckdosenleiste. "
-"Stellen Sie sicher, dass sich das **schwarze Kabel aus Sicht des ESP32 "
-"auf der linken Seite befindet**."
+"Stecken Sie die Kabel in die äusseren Stecker der Steckdosenleiste. Stellen "
+"Sie sicher, dass sich das **schwarze Kabel aus Sicht des ESP32 auf der "
+"linken Seite befindet**."
 
-#: ../../green_version.rst:24
+#: ../../green_version.rst:23
 msgid "Cables correctly inserted in socket strip"
 msgstr "Kabel richtig in Steckdosenleiste eingelegt"
 
-#: ../../green_version.rst:29
+#: ../../green_version.rst:28
 msgid ""
-"Make sure the black cable goes to the left side, marked with a black "
-"marker"
+"Make sure the black cable goes to the left side, marked with a black marker"
 msgstr ""
-"Stellen Sie sicher, dass das schwarze Kabel zur linken Seite führt und "
-"mit einer schwarzen Markierung markiert ist"
+"Stellen Sie sicher, dass das schwarze Kabel zur linken Seite führt und mit "
+"einer schwarzen Markierung markiert ist"
 
-#: ../../green_version.rst:31
+#: ../../green_version.rst:30
 msgid "USB cable plugged in"
 msgstr "USB-Kabel eingesteckt"
 
-#: ../../green_version.rst:36
+#: ../../green_version.rst:35
 msgid "Plug in the USB cable to power the device."
 msgstr "Schliessen Sie das USB-Kabel an, um das Gerät mit Strom zu versorgen."
 
-#: ../../green_version.rst:38
+#: ../../green_version.rst:37
 msgid "Fully assembled Solar Flare Alert device"
 msgstr "Komplett zusammengebautes Gerät zur Warnung vor Sonneneruptionen"
 
-#: ../../green_version.rst:43
+#: ../../green_version.rst:42
 msgid ""
-"Your solar flare alert is now physically assembled and ready to connect "
-"to the WiFi."
+"Your solar flare alert is now physically assembled and ready to connect to "
+"the WiFi."
 msgstr ""
-"Ihr Sonneneruptionsalarm ist jetzt physisch zusammengebaut und bereit für"
-" die Verbindung mit dem WLAN."
+"Ihr Sonneneruptionsalarm ist jetzt physisch zusammengebaut und bereit für "
+"die Verbindung mit dem WLAN."
 
 #: ../../wifi_connection.rst:2
 msgid "Connecting to the WiFi"
@@ -95,245 +88,526 @@ msgstr "Verbindung zum WLAN herstellen"
 
 #: ../../wifi_connection.rst:4
 msgid ""
-"Power on the Solar Flare Alert. After a few seconds, the LED will begin "
-"blinking."
+"The lamp needs your home Wi-Fi so it can show the Sun's current activity. "
+"The software is already on the lamp. You only choose which Wi-Fi network it "
+"should use."
 msgstr ""
-"Schalten Sie den Sonneneruptionsalarm ein. Nach einigen Sekunden beginnt "
-"die LED zu blinken."
+"Die Lampe braucht Ihr WLAN zu Hause, damit sie die aktuelle Aktivität der "
+"Sonne anzeigen kann. Die Software ist bereits auf der Lampe. Sie wählen nur,"
+" welches WLAN sie verwenden soll."
 
 #: ../../wifi_connection.rst:6
 msgid ""
-"If the blinking **stops after a few seconds**, the device has "
-"successfully connected to a previously saved WiFi network."
+"The password you type is saved on the lamp. It is not sent to anyone else."
 msgstr ""
-"Wenn das Blinken **nach einigen Sekunden aufhört**, hat sich das Gerät "
-"erfolgreich mit einem zuvor gespeicherten WLAN-Netzwerk verbunden."
+"Das Passwort, das Sie eingeben, wird auf der Lampe gespeichert. Es wird an "
+"niemanden sonst gesendet."
 
 #: ../../wifi_connection.rst:8
 msgid ""
-"If the LED **continues blinking**, open the WiFi settings on your phone "
-"or computer and connect to the access point named **WifiManager**."
+"While the lamp is waiting for a network, it offers its own Wi-Fi, named "
+"**WifiManager**. Join that name on the smartphone. WifiManager has no "
+"password of its own. It has no internet connection either. The smartphone "
+"uses it only to open the lamp's setup page. After setup, the smartphone goes"
+" back to your usual Wi-Fi."
 msgstr ""
-"Wenn die LED **weiterhin blinkt**, öffnen Sie die WLAN-Einstellungen auf "
-"Ihrem Telefon oder Computer und verbinden Sie sich mit dem Zugangspunkt "
-"namens **WifiManager**."
+"Während die Lampe auf ein Netzwerk wartet, bietet sie ein eigenes WLAN an, "
+"mit dem Namen **WifiManager**. Verbinden Sie das Smartphone mit diesem "
+"Namen. WifiManager hat kein eigenes Passwort. Es hat auch keine "
+"Internetverbindung. Das Smartphone benutzt es nur, um die Einrichtungsseite "
+"der Lampe zu öffnen. Danach kehrt das Smartphone zu Ihrem gewohnten WLAN "
+"zurück."
 
-#: ../../wifi_connection.rst:10
-msgid ""
-"The phone should show a sign-in page. If it does not, open a web browser "
-"on the phone and type ``http://192.168.4.1`` in the address field. Stay "
-"on **WifiManager** while that page loads. If it still does not open, turn"
-" mobile data off and try again."
-msgstr ""
-"Das Telefon sollte eine Anmeldeseite anzeigen. Wenn nicht, öffnen Sie auf"
-" dem Telefon einen Webbrowser und tippen Sie im Adressfeld "
-"``http://192.168.4.1``. Bleiben Sie bei **WifiManager**, während die "
-"Seite lädt. Wenn sie sich immer noch nicht öffnet, schalten Sie die "
-"mobilen Daten aus und versuchen Sie es erneut."
+#: ../../wifi_connection.rst:11
+msgid "What the light means"
+msgstr "Was das Licht bedeutet"
 
-#: ../../wifi_connection.rst:12
-msgid "Select your home WiFi network from the list and enter the password."
-msgstr ""
-"Wählen Sie Ihr WLAN-Heimnetzwerk aus der Liste aus und geben Sie das "
-"Passwort ein."
+#: ../../wifi_connection.rst:17
+msgid "Light"
+msgstr "Licht"
 
-#: ../../wifi_connection.rst:14
-msgid ""
-"The device will reboot and attempt to join your network. When the LED "
-"turns solid green, the connection was successful."
-msgstr ""
-"Das Gerät wird neu gestartet und versucht, sich Ihrem Netzwerk "
-"anzuschliessen. Wenn die LED durchgehend grün leuchtet, war die "
-"Verbindung erfolgreich."
-
-#: ../../wifi_connection.rst:16
-msgid ""
-"You're done. Reconnect your phone or computer to your normal WiFi. The "
-"Solar Flare Alert will now display the Sun’s current activity level."
-msgstr ""
-"Sie sind fertig. Verbinden Sie Ihr Telefon oder Ihren Computer wieder mit"
-" Ihrem normalen WLAN. Der Sonneneruptionsalarm zeigt nun die aktuelle "
-"Aktivitätsstufe der Sonne an."
+#: ../../wifi_connection.rst:18
+msgid "Meaning"
+msgstr "Bedeutung"
 
 #: ../../wifi_connection.rst:19
-msgid "Earlier lamps"
-msgstr "Ältere Lampen"
+msgid "Blinking"
+msgstr "Blinkt"
+
+#: ../../wifi_connection.rst:20
+msgid "The lamp is waiting for Wi-Fi. Follow the steps below."
+msgstr "Die Lampe wartet auf WLAN. Folgen Sie den Schritten unten."
 
 #: ../../wifi_connection.rst:21
-msgid ""
-"Lamps sold before this setup page was updated do not show a sign-in "
-"window. The phone can be connected to the lamp while the browser still "
-"cannot open the page. Try the following once."
-msgstr ""
-"Lampen, die verkauft wurden, bevor diese Einrichtungsseite aktualisiert "
-"wurde, zeigen kein Anmeldefenster. Das Telefon kann mit der Lampe "
-"verbunden sein, während der Browser die Seite trotzdem nicht öffnen kann."
-" Versuchen Sie Folgendes einmal."
+msgid "Steady"
+msgstr "Gleichmässig"
 
-#: ../../wifi_connection.rst:23
+#: ../../wifi_connection.rst:22
 msgid ""
-"Watch the LED. If it **stops blinking**, the lamp has already joined a "
-"saved network. Reconnect your phone to your home Wi-Fi. Nothing else is "
-"required."
+"The lamp has joined a network. The brightness follows the Sun. When solar "
+"activity is low, this light may be very weak, so weak that you may not see "
+"it."
 msgstr ""
-"Beobachten Sie die LED. Wenn sie **aufhört zu blinken**, hat sich die "
-"Lampe bereits mit einem gespeicherten Netzwerk verbunden. Verbinden Sie "
-"Ihr Telefon wieder mit Ihrem WLAN zu Hause. Mehr ist nicht nötig."
+"Die Lampe hat sich mit einem Netzwerk verbunden. Die Helligkeit folgt der "
+"Sonne. Bei geringer Sonnenaktivität kann dieses Licht sehr schwach sein, so "
+"schwach, dass Sie es nicht sehen."
+
+#: ../../wifi_connection.rst:24
+msgid ""
+"A blinking light means setup is still needed. A steady light can mean the "
+"lamp has joined. Keep in mind, though, that when solar activity is low, the "
+"steady light can be very weak, so weak that the lamp looks as if it is off. "
+"The clear sign that setup has worked is that **WifiManager** disappears from"
+" the smartphone."
+msgstr ""
+"Ein blinkendes Licht bedeutet, dass die Einrichtung noch nötig ist. Ein "
+"gleichmässiges Licht kann bedeuten, dass die Lampe verbunden ist. Zu merken "
+"aber ist, dass bei geringer Sonnenaktivität das gleichmässige Licht sehr "
+"schwach sein kann, so schwach, dass die Lampe ausgeschaltet wirkt. Das klare"
+" Zeichen, dass die Einrichtung gelungen ist, ist das Verschwinden von "
+"**WifiManager** auf dem Smartphone."
 
 #: ../../wifi_connection.rst:27
-msgid ""
-"Turn mobile data off, and stay on **WifiManager** when the phone says the"
-" network has no internet. Otherwise the phone sends the address through "
-"the mobile network, and the lamp never sees it."
-msgstr ""
-"Schalten Sie die mobilen Daten aus und bleiben Sie bei **WifiManager**, "
-"wenn das Telefon meldet, dass das Netzwerk kein Internet hat. Sonst "
-"sendet das Telefon die Adresse über das Mobilnetz, und die Lampe sieht "
-"sie nie."
+msgid "Before you start"
+msgstr "Bevor Sie beginnen"
 
 #: ../../wifi_connection.rst:29
-msgid ""
-"On the phone, open a web browser and type ``http://192.168.4.1`` in the "
-"address field. Keep the ``http://``. Typing the number into a search box "
-"does not reach the lamp."
+msgid "Plug the lamp into USB power and wait until the light blinks."
 msgstr ""
-"Öffnen Sie auf dem Telefon einen Webbrowser und tippen Sie im Adressfeld "
-"``http://192.168.4.1``. Lassen Sie ``http://`` stehen. Wenn Sie die Zahl "
-"in ein Suchfeld eingeben, erreichen Sie die Lampe nicht."
+"Schliessen Sie die Lampe an eine USB-Stromversorgung an und warten Sie, bis "
+"das Licht blinkt."
+
+#: ../../wifi_connection.rst:30
+msgid "Stay near your home router. Have the Wi-Fi name and password ready."
+msgstr ""
+"Bleiben Sie in der Nähe Ihres Routers zu Hause. Halten Sie den Namen und das"
+" Passwort des WLAN bereit."
 
 #: ../../wifi_connection.rst:31
 msgid ""
-"If the page does not load, turn the lamp off, wait ten seconds, turn it "
-"on, and repeat from step 2."
+"The lamp can use only the 2.4 GHz Wi-Fi band. Many homes have two networks "
+"with similar names. One name often ends in **5G** or **5GHz**. Choose the "
+"other name. A network that exists only on 5 GHz will not appear in the "
+"lamp's list."
 msgstr ""
-"Wenn die Seite nicht lädt, schalten Sie die Lampe aus, warten Sie zehn "
-"Sekunden, schalten Sie sie wieder ein und wiederholen Sie ab Schritt 2."
+"Die Lampe kann nur das 2,4-GHz-WLAN verwenden. In vielen Haushalten gibt es "
+"zwei Netzwerke mit ähnlichen Namen. Ein Name endet oft auf **5G** oder "
+"**5GHz**. Wählen Sie den anderen Namen. Ein Netzwerk, das nur auf 5 GHz "
+"sendet, erscheint nicht in der Liste der Lampe."
 
-#: ../../wifi_connection.rst:33
+#: ../../wifi_connection.rst:32
 msgid ""
-"If the page is still blank, stop retrying. On these lamps the setup "
-"program accepts the Wi-Fi connection and then does not answer, whether "
-"the browser is on a phone or a computer. The lamp needs the updated setup"
-" program (``wifi_manager.py``) before it can be joined to a new network. "
-"A network it has already saved keeps working."
+"The lamp cannot join a network that asks for a username as well as a "
+"password. School, office, and some guest networks work this way. If that is "
+"your only network, use a smartphone hotspot. The steps are at the end of "
+"this page."
 msgstr ""
-"Wenn die Seite weiterhin leer bleibt, hören Sie auf, es erneut zu "
-"versuchen. Bei diesen Lampen nimmt das Einrichtungsprogramm die WLAN-"
-"Verbindung an und antwortet danach nicht, weder auf einem Telefon noch "
-"auf einem Computer. Die Lampe braucht das aktualisierte "
-"Einrichtungsprogramm (``wifi_manager.py``), bevor sie mit einem neuen "
-"Netzwerk verbunden werden kann. Ein bereits gespeichertes Netzwerk "
-"funktioniert weiterhin."
+"Die Lampe kann keinem Netzwerk beitreten, das nach einem Benutzernamen und "
+"einem Passwort fragt. Schul-, Firmen- und manche Gastnetzwerke funktionieren"
+" so. Wenn das Ihr einziges Netzwerk ist, verwenden Sie den Hotspot eines "
+"Smartphones. Die Schritte stehen am Ende dieser Seite."
 
-#: ../../../Users/csillag/Projects/goesflarewatch/docs/green_version.rst:13
+#: ../../wifi_connection.rst:35
+msgid "On a smartphone"
+msgstr "Auf einem Smartphone"
+
+#: ../../wifi_connection.rst:38
+msgid "1. Join the lamp's Wi-Fi"
+msgstr "1. Mit dem WLAN der Lampe verbinden"
+
+#: ../../wifi_connection.rst:40
 msgid ""
-"Insert the wire ring in the center of the socket strip and insert the LED"
-" into the ping-pong ball."
+"On the smartphone, open the Wi-Fi settings and join **WifiManager**. There "
+"is no password."
 msgstr ""
-"Stecken Sie den Drahtring in die Mitte der Steckdosenleiste und stecken "
-"Sie die LED in den Tischtennisball."
+"Öffnen Sie auf dem Smartphone die WLAN-Einstellungen und verbinden Sie sich "
+"mit **WifiManager**. Es gibt kein Passwort."
 
-msgid "Current software version"
-msgstr "Aktuelle Software-Version"
-
-msgid "Older software version"
-msgstr "Ältere Software-Version"
-
+#: ../../wifi_connection.rst:42
 msgid ""
-"On this version the Wi-Fi connection was cumbersome, so it was replaced "
-"with a simpler method. :doc:`Update the software <mp_install_esp32>`."
+"The smartphone may say that this Wi-Fi has no internet, and it may offer to "
+"switch back to mobile data. Stay on WifiManager. Choose **Stay connected**, "
+"**Use Wi-Fi anyway**, or the closest wording on your smartphone. If the "
+"smartphone leaves WifiManager, the setup page will not open."
 msgstr ""
-"Bei dieser Version war die WLAN-Verbindung mühsam, deshalb wurde sie "
-"durch eine einfachere Methode ersetzt. :doc:`Software aktualisieren "
-"<mp_install_esp32>`."
+"Das Smartphone meldet vielleicht, dass dieses WLAN kein Internet hat, und "
+"bietet an, zu den mobilen Daten zurückzukehren. Bleiben Sie bei WifiManager."
+" Wählen Sie **Stay connected**, **Use Wi-Fi anyway** oder die entsprechende "
+"Formulierung auf Ihrem Smartphone. Wenn das Smartphone WifiManager verlässt,"
+" öffnet sich die Einrichtungsseite nicht."
 
+#: ../../wifi_connection.rst:45
+msgid "2. Open the setup page"
+msgstr "2. Die Einrichtungsseite öffnen"
+
+#: ../../wifi_connection.rst:47
 msgid ""
-"The lamp is set up from this computer, over a USB cable. This saves the "
-"Wi-Fi on the lamp."
+"The smartphone sometimes opens the setup page by itself, as it does on hotel"
+" Wi-Fi. Often it does not."
 msgstr ""
-"Die WIFI-Verbindung der Lampe wird von diesem Computer aus über ein USB-"
-"Kabel eingerichtet. Damit wird das WLAN auf der Lampe gespeichert."
+"Das Smartphone öffnet die Einrichtungsseite manchmal von selbst, wie beim "
+"WLAN in einem Hotel. Oft tut es das nicht."
 
+#: ../../wifi_connection.rst:49
 msgid ""
-"Plug the Solar Flare Alert into this computer with a USB cable that "
-"carries data. Wait until the light is blinking."
+"If no page appears, open Safari, Chrome, or another browser yourself. Tap "
+"the address bar at the top of the screen. That is the place where a web "
+"address is typed. Type:"
 msgstr ""
-"Verbinden Sie den Sonneneruptionsalarm mit einem USB-Kabel, das Daten "
-"überträgt, mit diesem Computer. Warten Sie, bis das Licht blinkt."
+"Wenn keine Seite erscheint, öffnen Sie selbst Safari, Chrome oder einen "
+"anderen Browser. Tippen Sie auf die Adresszeile oben auf dem Bildschirm. "
+"Dort wird eine Webadresse eingegeben. Geben Sie ein:"
 
+#: ../../wifi_connection.rst:55
 msgid ""
-"Type the Wi-Fi network this lamp should join. Leave the password empty "
-"when the network has no password."
+"Include ``http://``. The address ``https://192.168.4.1`` will not open the "
+"lamp. Typing the number into Google, or into the search field, searches the "
+"web and does not reach the lamp."
 msgstr ""
-"Geben Sie das WLAN ein, mit dem diese Lampe sich verbinden soll. Lassen "
-"Sie das Passwort leer, wenn das Netzwerk kein Passwort hat."
+"Schreiben Sie ``http://`` dazu. Die Adresse ``https://192.168.4.1`` öffnet "
+"die Lampe nicht. Wenn Sie die Zahl bei Google oder im Suchfeld eingeben, "
+"durchsuchen Sie das Web und erreichen die Lampe nicht."
 
+#: ../../wifi_connection.rst:57
 msgid ""
-"The browser asks which device to allow. Choose the lamp. It may be named "
-"USB Serial, CP2102, or USB JTAG."
+"The page is titled **WiFi Manager**. It lists the networks the lamp can see."
 msgstr ""
-"Der Browser fragt, welches Gerät erlaubt werden soll. Wählen Sie die "
-"Lampe. Sie kann USB Serial, CP2102 oder USB JTAG heissen."
+"Die Seite heisst **WiFi Manager**. Sie listet die Netzwerke auf, welche die "
+"Lampe sieht."
 
+#: ../../wifi_connection.rst:60
+msgid "3. Choose your home network"
+msgstr "3. Das WLAN zu Hause wählen"
+
+#: ../../wifi_connection.rst:62
 msgid ""
-"The lamp joins the Wi-Fi. You can unplug the cable. When the light stops "
-"blinking, it is connected."
+"Select your home Wi-Fi from the list. If two names look alike, choose the "
+"one that does not end in 5G or 5GHz."
 msgstr ""
-"Die Lampe verbindet sich mit dem WLAN. Sie können das Kabel abziehen. "
-"Wenn das Licht aufhört zu blinken, ist sie verbunden."
+"Wählen Sie Ihr WLAN zu Hause aus der Liste. Wenn zwei Namen ähnlich "
+"aussehen, wählen Sie den Namen, der nicht auf 5G oder 5GHz endet."
 
+#: ../../wifi_connection.rst:63
+msgid "Enter that network's password."
+msgstr "Geben Sie das Passwort dieses Netzwerks ein."
+
+#: ../../wifi_connection.rst:64
+msgid "Tap **Connect**."
+msgstr "Tippen Sie auf **Connect**."
+
+#: ../../wifi_connection.rst:66
+msgid "The password is saved on the lamp."
+msgstr "Das Passwort wird auf der Lampe gespeichert."
+
+#: ../../wifi_connection.rst:68
 msgid ""
-"On this version the Wi-Fi connection was cumbersome, so it was replaced "
-"with a simpler method. Update the software, then follow the steps under "
-"**Current software version**."
+"If your network is missing, unplug the lamp, wait ten seconds, plug it in "
+"again, join **WifiManager** again, and open ``http://192.168.4.1`` again."
 msgstr ""
-"Bei dieser Version war die WLAN-Verbindung mühsam, deshalb wurde sie "
-"durch eine einfachere Methode ersetzt. Aktualisieren Sie die Software und"
-" folgen Sie danach den Schritten unter **Aktuelle Software-Version**."
+"Wenn Ihr Netzwerk fehlt, ziehen Sie den Stecker der Lampe, warten Sie zehn "
+"Sekunden, stecken Sie sie wieder ein, verbinden Sie sich erneut mit "
+"**WifiManager** und öffnen Sie erneut ``http://192.168.4.1``."
 
-msgid "Turn the lamp on by plugging in the USB cable. The lamp should blink."
-msgstr ""
-"Schalten Sie die Lampe ein, indem Sie das USB-Kabel einstecken. Die Lampe"
-" sollte blinken."
+#: ../../wifi_connection.rst:71
+msgid "4. How you know it worked"
+msgstr "4. Woran Sie erkennen, dass es geklappt hat"
 
+#: ../../wifi_connection.rst:73
 msgid ""
-"If the page does not load, turn the lamp off, wait ten seconds, turn it "
-"on, and repeat from step 3."
+"The lamp saves the password and restarts. **WifiManager** then disappears "
+"from the smartphone. That is the sign that the lamp has joined your Wi-Fi. "
+"Connect the smartphone to your home Wi-Fi again."
 msgstr ""
-"Wenn die Seite nicht lädt, schalten Sie die Lampe aus, warten Sie zehn "
-"Sekunden, schalten Sie sie wieder ein und wiederholen Sie ab Schritt 3."
+"Die Lampe speichert das Passwort und startet neu. **WifiManager** "
+"verschwindet dann vom Smartphone. Das ist das Zeichen, dass die Lampe sich "
+"mit Ihrem WLAN verbunden hat. Verbinden Sie das Smartphone wieder mit Ihrem "
+"WLAN zu Hause."
 
+#: ../../wifi_connection.rst:75
 msgid ""
-"If the LED **keeps blinking**, use a smartphone or a computer to join the"
-" Wi-Fi network **WifiManager**. It is an open network and has no "
-"password."
+"The lamp then shows the Sun's current activity with its light. When solar "
+"activity is low, that light may be very weak, so weak that you may not see "
+"it. A brighter steady glow, or flashing, means higher activity. Wait about a"
+" minute before you judge the brightness."
 msgstr ""
-"Wenn die LED **weiterhin blinkt**, verbinden Sie sich mit einem "
-"Smartphone oder Computer mit dem WLAN **WifiManager**. Es ist ein offenes"
-" Netzwerk und hat kein Passwort."
+"Die Lampe zeigt danach die aktuelle Aktivität der Sonne mit ihrem Licht an. "
+"Bei geringer Sonnenaktivität kann dieses Licht sehr schwach sein, so "
+"schwach, dass Sie es nicht sehen. Ein helleres gleichmässiges Leuchten oder "
+"ein Blinken bedeutet höhere Aktivität. Warten Sie etwa eine Minute, bevor "
+"Sie die Helligkeit beurteilen."
 
+#: ../../wifi_connection.rst:78
+msgid "If the page does not open"
+msgstr "Wenn die Seite sich nicht öffnet"
+
+#: ../../wifi_connection.rst:80
 msgid ""
-"The page lists every network it can reach. Choose your own and enter the "
-"password."
+"This is the usual difficulty. The lamp's Wi-Fi has no internet, and many "
+"smartphones try to leave it."
 msgstr ""
-"Auf der Seite werden alle erreichbaren Netzwerke aufgelistet. Wählen Sie "
-"Ihr eigenes und geben Sie das Passwort ein."
+"Das ist die übliche Schwierigkeit. Das WLAN der Lampe hat kein Internet, und"
+" viele Smartphones versuchen, es zu verlassen."
 
-msgid "The device saves the password, restarts, and tries to join your network."
-msgstr ""
-"Das Gerät speichert das Passwort, startet neu und versucht, sich an Ihr "
-"Netzwerk anzuschliessen."
+#: ../../wifi_connection.rst:82
+msgid "Try these in order:"
+msgstr "Versuchen Sie es in dieser Reihenfolge:"
 
-msgid "If the LED stays lit, the connection was successful."
-msgstr "Wenn die LED durchgehend leuchtet, war die Verbindung erfolgreich."
-
+#: ../../wifi_connection.rst:84
 msgid ""
-"You are done. If this has not already happened automatically, you can "
-"connect your phone or your computer back to your normal Wi-Fi. The solar "
-"flare alert now shows the Sun's current activity level."
+"Open the smartphone's Wi-Fi settings and check that **WifiManager** is still"
+" selected. If the smartphone has gone back to your home Wi-Fi, or to mobile "
+"data, join WifiManager again. Stay there even if the smartphone warns that "
+"there is no internet."
 msgstr ""
-"Sie sind fertig. Wenn es nicht automatisch schon passiert ist, können Sie"
-" Ihr Telefon oder Ihren Computer wieder mit Ihrem normalen WLAN "
-"verbinden. Der Sonneneruptionsalarm zeigt nun die aktuelle "
-"Aktivitätsstufe der Sonne an."
+"Öffnen Sie die WLAN-Einstellungen des Smartphones und prüfen Sie, ob "
+"**WifiManager** noch ausgewählt ist. Wenn das Smartphone zu Ihrem WLAN zu "
+"Hause oder zu den mobilen Daten zurückgekehrt ist, verbinden Sie sich erneut"
+" mit WifiManager. Bleiben Sie dort, auch wenn das Smartphone warnt, dass "
+"kein Internet vorhanden ist."
 
+#: ../../wifi_connection.rst:85
+msgid ""
+"Type the address in the address bar. On an iPhone, tap the address field at "
+"the top of Safari. On an Android smartphone, tap the address field in "
+"Chrome. The Google search box on the home screen will not reach the lamp."
+msgstr ""
+"Geben Sie die Adresse in die Adresszeile ein. Auf einem iPhone tippen Sie "
+"oben in Safari auf das Adressfeld. Auf einem Android-Smartphone tippen Sie "
+"in Chrome auf das Adressfeld. Das Google-Suchfeld auf dem Startbildschirm "
+"erreicht die Lampe nicht."
+
+#: ../../wifi_connection.rst:86
+msgid "Type ``http://192.168.4.1`` exactly, including ``http://``."
+msgstr ""
+"Geben Sie ``http://192.168.4.1`` genau so ein, einschliesslich ``http://``."
+
+#: ../../wifi_connection.rst:87
+msgid ""
+"If the page still fails, turn off these settings for WifiManager, then join "
+"it again and retry the address: Private Address, Private Wi-Fi Address, "
+"Limit IP Address Tracking, Private DNS, and any VPN."
+msgstr ""
+"Wenn die Seite weiterhin nicht erscheint, schalten Sie diese Einstellungen "
+"für WifiManager aus, verbinden Sie sich erneut und versuchen Sie die Adresse"
+" noch einmal: Private Address, Private Wi-Fi Address, Limit IP Address "
+"Tracking, Private DNS und ein VPN."
+
+#: ../../wifi_connection.rst:88
+msgid ""
+"Unplug the lamp, wait ten seconds, plug it in again, join WifiManager again,"
+" and retry while the light is still blinking."
+msgstr ""
+"Ziehen Sie den Stecker der Lampe, warten Sie zehn Sekunden, stecken Sie sie "
+"wieder ein, verbinden Sie sich erneut mit WifiManager und versuchen Sie es "
+"noch einmal, solange das Licht blinkt."
+
+#: ../../wifi_connection.rst:89
+msgid ""
+"Try another smartphone or a tablet. Some smartphones never open this kind of"
+" page."
+msgstr ""
+"Versuchen Sie es mit einem anderen Smartphone oder einem Tablet. Manche "
+"Smartphones öffnen diese Art von Seite nie."
+
+#: ../../wifi_connection.rst:91
+msgid ""
+"A laptop can do the same job as the second smartphone: join **WifiManager**,"
+" then open ``http://192.168.4.1`` in a browser. No cable is required for "
+"that."
+msgstr ""
+"Ein Laptop kann dieselbe Aufgabe wie das zweite Smartphone übernehmen: "
+"Verbinden Sie sich mit **WifiManager** und öffnen Sie ``http://192.168.4.1``"
+" in einem Browser. Dafür ist kein Kabel nötig."
+
+#: ../../wifi_connection.rst:94
+msgid "Networks the lamp cannot use"
+msgstr "Netzwerke, welche die Lampe nicht verwenden kann"
+
+#: ../../wifi_connection.rst:96
+msgid ""
+"A network that asks for a username and a password when you connect. School "
+"and office Wi-Fi often work this way."
+msgstr ""
+"Ein Netzwerk, das beim Verbinden nach einem Benutzernamen und einem Passwort"
+" fragt. Schul- und Firmen-WLAN funktionieren oft so."
+
+#: ../../wifi_connection.rst:97
+msgid ""
+"A network that shows a sign-in page after you connect, such as a hotel, an "
+"airport, a café, or some guest Wi-Fi. The lamp cannot fill in that page."
+msgstr ""
+"Ein Netzwerk, das nach dem Verbinden eine Anmeldeseite zeigt, zum Beispiel "
+"in einem Hotel, an einem Flughafen, in einem Café oder bei manchem Gast-"
+"WLAN. Die Lampe kann diese Seite nicht ausfüllen."
+
+#: ../../wifi_connection.rst:98
+msgid "A network that is 5 GHz only."
+msgstr "Ein Netzwerk, das nur auf 5 GHz sendet."
+
+#: ../../wifi_connection.rst:100
+msgid ""
+"If your only network is one of these, use a smartphone hotspot, as follows."
+msgstr ""
+"Wenn Ihr einziges Netzwerk eines davon ist, verwenden Sie den Hotspot eines "
+"Smartphones, wie folgt."
+
+#: ../../wifi_connection.rst:103
+msgid "Use a smartphone's mobile internet"
+msgstr "Das mobile Internet eines Smartphones verwenden"
+
+#: ../../wifi_connection.rst:105
+msgid "Use this when the lamp cannot join the Wi-Fi you have at home."
+msgstr ""
+"Verwenden Sie dies, wenn die Lampe dem WLAN bei Ihnen zu Hause nicht "
+"beitreten kann."
+
+#: ../../wifi_connection.rst:107
+msgid ""
+"You need two smartphones, or one smartphone and a tablet or a computer. One "
+"smartphone shares its mobile internet. The other smartphone, or the tablet "
+"or the computer, opens the lamp's setup page. One smartphone cannot do both "
+"jobs at the same time: while it is sharing its internet, it cannot also join"
+" WifiManager."
+msgstr ""
+"Sie brauchen zwei Smartphones oder ein Smartphone und ein Tablet/Computer. "
+"Ein Smartphone teilt sein mobiles Internet. Das andere Smartphone, das "
+"Tablet oder der Computer öffnet die Einrichtungsseite der Lampe. Ein "
+"Smartphone kann nicht beides gleichzeitig: Während es sein Internet teilt, "
+"kann es sich nicht auch mit WifiManager verbinden."
+
+#: ../../wifi_connection.rst:109
+msgid "On the smartphone that will share its internet:"
+msgstr "Auf dem Smartphone, das sein Internet teilt:"
+
+#: ../../wifi_connection.rst:111
+msgid "Turn on the personal hotspot."
+msgstr "Schalten Sie den persönlichen Hotspot ein."
+
+#: ../../wifi_connection.rst:112
+msgid "Write down the hotspot name and password."
+msgstr "Notieren Sie den Namen und das Passwort des Hotspots."
+
+#: ../../wifi_connection.rst:113
+msgid ""
+"Make the hotspot visible to the lamp. On an iPhone, open **Settings**, then "
+"**Personal Hotspot**, and turn on **Maximize Compatibility**. On an Android "
+"smartphone, if the hotspot settings offer a band, choose **2.4 GHz**."
+msgstr ""
+"Machen Sie den Hotspot für die Lampe sichtbar. Auf einem iPhone öffnen Sie "
+"**Einstellungen**, dann **Persönlicher Hotspot**, und schalten Sie "
+"**Kompatibilität maximieren** ein. Auf einem Android-Smartphone wählen Sie "
+"**2,4 GHz**, wenn die Hotspot-Einstellungen ein Frequenzband anbieten."
+
+#: ../../wifi_connection.rst:114
+msgid ""
+"Leave the hotspot on, and leave mobile data on. On this smartphone, do not "
+"join WifiManager."
+msgstr ""
+"Lassen Sie den Hotspot eingeschaltet und lassen Sie die mobilen Daten "
+"eingeschaltet. Verbinden Sie dieses Smartphone nicht mit WifiManager."
+
+#: ../../wifi_connection.rst:116
+msgid "On the other smartphone, or on the tablet or the computer:"
+msgstr "Auf dem anderen Smartphone oder auf dem Tablet/Computer:"
+
+#: ../../wifi_connection.rst:118
+msgid "Join **WifiManager** and stay on it."
+msgstr "Verbinden Sie sich mit **WifiManager** und bleiben Sie dort."
+
+#: ../../wifi_connection.rst:119
+msgid "Open ``http://192.168.4.1`` in the address bar."
+msgstr "Öffnen Sie ``http://192.168.4.1`` in der Adresszeile."
+
+#: ../../wifi_connection.rst:120
+msgid ""
+"Select the hotspot name, enter the hotspot password, and tap **Connect**."
+msgstr ""
+"Wählen Sie den Namen des Hotspots, geben Sie das Passwort des Hotspots ein "
+"und tippen Sie auf **Connect**."
+
+#: ../../wifi_connection.rst:122
+msgid ""
+"Setup is finished when **WifiManager** disappears from the second "
+"smartphone. That smartphone can then leave WifiManager. Leave the hotspot "
+"running. That hotspot is the lamp's connection to the internet. When solar "
+"activity is low, the lamp's light may be very weak."
+msgstr ""
+"Die Einrichtung ist fertig, wenn **WifiManager** auf dem zweiten Smartphone "
+"verschwindet. Dieses Smartphone kann WifiManager dann verlassen. Lassen Sie "
+"den Hotspot laufen. Dieser Hotspot ist die Internetverbindung der Lampe. Bei"
+" geringer Sonnenaktivität kann das Licht der Lampe sehr schwach sein."
+
+#: ../../wifi_connection.rst:125
+msgid "Choose a different network later"
+msgstr "Später ein anderes Netzwerk wählen"
+
+#: ../../wifi_connection.rst:127
+msgid ""
+"Turn off the Wi-Fi network the lamp is using now, so the lamp cannot rejoin "
+"it. If the lamp is using a hotspot, turn that hotspot off."
+msgstr ""
+"Schalten Sie das WLAN aus, das die Lampe gerade verwendet, damit sie ihm "
+"nicht wieder beitreten kann. Wenn die Lampe einen Hotspot verwendet, "
+"schalten Sie diesen Hotspot aus."
+
+#: ../../wifi_connection.rst:128
+msgid "Unplug the lamp, wait a few seconds, and plug it in again."
+msgstr ""
+"Ziehen Sie den Stecker der Lampe, warten Sie ein paar Sekunden und stecken "
+"Sie sie wieder ein."
+
+#: ../../wifi_connection.rst:129
+msgid ""
+"When the light blinks, **WifiManager** appears again. Repeat the steps "
+"above."
+msgstr ""
+"Wenn das Licht blinkt, erscheint **WifiManager** wieder. Wiederholen Sie die"
+" Schritte oben."
+
+#: ../../wifi_connection.rst:132
+msgid "If something else goes wrong"
+msgstr "Wenn etwas anderes nicht klappt"
+
+#: ../../wifi_connection.rst:134
+msgid ""
+"The light never blinks, and WifiManager never appears: unplug the lamp, try "
+"another USB charger, and wait. The lamp has to be running before setup can "
+"start. A very weak light, or no visible light, can also mean the lamp is "
+"already connected and solar activity is low."
+msgstr ""
+"Das Licht blinkt nie, und WifiManager erscheint nie: Ziehen Sie den Stecker "
+"der Lampe, versuchen Sie ein anderes USB-Ladegerät und warten Sie. Die Lampe"
+" muss laufen, bevor die Einrichtung beginnen kann. Ein sehr schwaches Licht "
+"oder gar kein sichtbares Licht kann auch bedeuten, dass die Lampe bereits "
+"verbunden ist und die Sonnenaktivität gering ist."
+
+#: ../../wifi_connection.rst:135
+msgid ""
+"The setup page lists no networks: move the lamp closer to the router, unplug"
+" it for ten seconds, plug it in, and open ``http://192.168.4.1`` again."
+msgstr ""
+"Die Einrichtungsseite zeigt keine Netzwerke: Stellen Sie die Lampe näher an "
+"den Router, ziehen Sie den Stecker für zehn Sekunden, stecken Sie sie wieder"
+" ein und öffnen Sie erneut ``http://192.168.4.1``."
+
+#: ../../wifi_connection.rst:136
+msgid ""
+"The page says the password was wrong, or the light keeps blinking: check the"
+" password and try again. The lamp keeps the password only after it has "
+"joined the network."
+msgstr ""
+"Die Seite meldet, das Passwort sei falsch, oder das Licht blinkt weiter: "
+"Prüfen Sie das Passwort und versuchen Sie es erneut. Die Lampe behält das "
+"Passwort erst, nachdem sie dem Netzwerk beigetreten ist."
+
+#: ../../wifi_connection.rst:137
+msgid ""
+"The lamp has joined, but it does not follow the Sun's activity: check that "
+"the Wi-Fi it joined has internet. Your smartphone can be on your usual Wi-"
+"Fi. It does not need to stay on WifiManager. When solar activity is low, a "
+"very weak light is normal."
+msgstr ""
+"Die Lampe ist verbunden, folgt aber der Aktivität der Sonne nicht: Prüfen "
+"Sie, ob das WLAN, dem sie beigetreten ist, Internet hat. Ihr Smartphone kann"
+" in Ihrem gewohnten WLAN sein. Es muss nicht bei WifiManager bleiben. Bei "
+"geringer Sonnenaktivität ist ein sehr schwaches Licht normal."

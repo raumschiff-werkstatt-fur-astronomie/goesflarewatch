@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) Raumschiff 2025
+# Copyright (C) Raumschiff 2026
 # This file is distributed under the same license as the Solar Flare Alert Lamp package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Solar Flare Alert Lamp \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-24 10:06+0100\n"
+"POT-Creation-Date: 2026-11-29 15:56+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,80 +20,76 @@ msgstr ""
 msgid "How to use the Solar Flare Alert - Standard White Version"
 msgstr ""
 
-#: ../../white_version.rst:7
+#: ../../white_version.rst:8
 msgid "What you have in your kit:"
 msgstr ""
 
-#: ../../white_version.rst:9
+#: ../../white_version.rst:10
 msgid "A white lamp bulb with an LED mounted on it"
 msgstr ""
 
-#: ../../white_version.rst:13
+#: ../../white_version.rst:15
 msgid "One white breadboard"
 msgstr ""
 
-#: ../../white_version.rst:17
+#: ../../white_version.rst:20
 msgid "Wires"
 msgstr ""
 
-#: ../../white_version.rst:21
+#: ../../white_version.rst:25
 msgid "One lamp stand"
 msgstr ""
 
-#: ../../white_version.rst:25
+#: ../../white_version.rst:30
 msgid "One ESP32 development board"
 msgstr ""
 
-#: ../../white_version.rst:29
+#: ../../white_version.rst:35
 msgid "One 110 Ohm resistor"
 msgstr ""
 
-#: ../../white_version.rst:33
+#: ../../white_version.rst:40
 msgid "A USB cable and power adapter"
 msgstr ""
 
-#: ../../white_version.rst:39
+#: ../../white_version.rst:47
 msgid "Assembling the device"
 msgstr ""
 
-#: ../../white_version.rst:40
+#: ../../white_version.rst:48
 msgid "Insert the ESP32 development board onto the breadboard."
 msgstr ""
 
-#: ../../white_version.rst:45
+#: ../../white_version.rst:54
 msgid "Mount the lamp stand onto the breadboard, leaving one breadboard slot on both sides"
 msgstr ""
 
-#: ../../white_version.rst:50
-msgid "3. Place the resistor into a free space on the breadboard, and connect it to another free space above or below the lamo stand."
+#: ../../white_version.rst:60
+msgid "Place the resistor into a free space on the breadboard, and connect it to another free space above or below the lamp stand."
 msgstr ""
 
-#: ../../white_version.rst:56
+#: ../../white_version.rst:67
 msgid "Locate pin **27** on the ESP32 development board. Connect a wire from **pin 27** of the ESP32 to one of the free slot in the same breadboard column as the resistor."
 msgstr ""
 
-#: ../../white_version.rst:61
+#: ../../white_version.rst:75
 msgid "Connect a wire from a **GND pin** of the ESP32 to the other free slot below the LED holder."
 msgstr ""
 
-#: ../../white_version.rst:66
-msgid "7. Connect a wire to each leg of the LED in the lamp bulb. Remember the color of the cables that connects to the short leg LED."
+#: ../../white_version.rst:82
+msgid "Connect a wire to each leg of the LED in the lamp bulb. Remember the color of the cables that connects to the short leg of the LED."
 msgstr ""
 
-#: ../../white_version.rst:72
-msgid "8. Attach one LED wire to each side of the lamp stand. Ensure that the **long leg of the LED (anode)** is connected to the **resistor side**, and the **short leg (cathode)** goes to **ground**."
+#: ../../white_version.rst:89
+msgid "Attach one LED wire to each side of the lamp stand. Ensure that the **long leg of the LED (anode)** is connected to the **resistor side**, and the **short leg (cathode)** goes to **ground**."
 msgstr ""
 
-#: ../../white_version.rst:75
-msgid "Insert the USB cable into the board, and plug it in. The LED should blink."
+#: ../../white_version.rst:94
+msgid "Plug the USB cable into the board at one end and into a power source at the other. The LED should blink."
 msgstr ""
 
-#: ../../white_version.rst:77
-msgid "Your solar flare alert lamp is now physically assembled and ready to connect to the WiFi."
-msgstr ""
-
-#: ../../white_version.rst:79
-msgid "Note: the isolation tubes can be settled by warming them. They will reduce their size."
+#: ../../white_version.rst:96
+msgid "Your solar flare alert is now physically assembled and ready to connect to the WiFi."
 msgstr ""
 
 #: ../../wifi_connection.rst:2
@@ -101,29 +97,285 @@ msgid "Connecting to the WiFi"
 msgstr ""
 
 #: ../../wifi_connection.rst:4
-msgid "Power on the Solar Flare Alert. After a few seconds, the LED will begin blinking."
+msgid "The lamp needs your home Wi-Fi so it can show the Sun's current activity. The software is already on the lamp. You only choose which Wi-Fi network it should use."
 msgstr ""
 
 #: ../../wifi_connection.rst:6
-msgid "If the blinking **stops after a few seconds**, the device has successfully connected to a previously saved WiFi network."
+msgid "The password you type is saved on the lamp. It is not sent to anyone else."
 msgstr ""
 
 #: ../../wifi_connection.rst:8
-msgid "If the LED **continues blinking**, open the WiFi settings on your phone or computer and connect to the access point named **WifiManager**."
+msgid "While the lamp is waiting for a network, it offers its own Wi-Fi, named **WifiManager**. Join that name on the smartphone. WifiManager has no password. It has no internet connection either. The smartphone uses it for a few minutes, only to open the lamp's setup page. After setup, the smartphone goes back to your usual Wi-Fi."
 msgstr ""
 
-#: ../../wifi_connection.rst:10
-msgid "Once connected, open a web browser and navigate to: ``http://192.168.4.1``"
+#: ../../wifi_connection.rst:11
+msgid "What the light means"
 msgstr ""
 
-#: ../../wifi_connection.rst:12
-msgid "Select your home WiFi network from the list and enter the password."
+#: ../../wifi_connection.rst:17
+msgid "Light"
 msgstr ""
 
-#: ../../wifi_connection.rst:14
-msgid "The device will reboot and attempt to join your network. When the LED turns solid green, the connection was successful."
+#: ../../wifi_connection.rst:18
+msgid "Meaning"
 msgstr ""
 
-#: ../../wifi_connection.rst:16
-msgid "You're done. Reconnect your phone or computer to your normal WiFi. The Solar Flare Alert will now display the Sun’s current activity level."
+#: ../../wifi_connection.rst:19
+msgid "Blinking"
+msgstr ""
+
+#: ../../wifi_connection.rst:20
+msgid "The lamp is waiting for Wi-Fi. Follow the steps below."
+msgstr ""
+
+#: ../../wifi_connection.rst:21
+msgid "Steady"
+msgstr ""
+
+#: ../../wifi_connection.rst:22
+msgid "The lamp has joined a network. The brightness follows the Sun. When solar activity is low, this light may be very weak, so weak that you may not see it."
+msgstr ""
+
+#: ../../wifi_connection.rst:24
+msgid "A blinking light means setup is still needed. A steady light can mean the lamp has joined, but that is not the whole test. When solar activity is low, the steady light may be very weak, so weak that the lamp looks as if it is off. The clear sign that setup has worked is that **WifiManager** disappears from the smartphone."
+msgstr ""
+
+#: ../../wifi_connection.rst:27
+msgid "Before you start"
+msgstr ""
+
+#: ../../wifi_connection.rst:29
+msgid "Plug the lamp into USB power and wait until the light blinks."
+msgstr ""
+
+#: ../../wifi_connection.rst:30
+msgid "Stay near your home router. Have the Wi-Fi name and password ready."
+msgstr ""
+
+#: ../../wifi_connection.rst:31
+msgid "The lamp can use only the 2.4 GHz Wi-Fi band. Many homes have two networks with similar names. One name often ends in **5G** or **5GHz**. Choose the other name. A network that exists only on 5 GHz will not appear in the lamp's list."
+msgstr ""
+
+#: ../../wifi_connection.rst:32
+msgid "The lamp cannot join a network that asks for a username as well as a password. School, office, and some guest networks work this way. If that is your only network, use a smartphone hotspot. The steps are at the end of this page."
+msgstr ""
+
+#: ../../wifi_connection.rst:35
+msgid "On a smartphone"
+msgstr ""
+
+#: ../../wifi_connection.rst:38
+msgid "1. Join the lamp's Wi-Fi"
+msgstr ""
+
+#: ../../wifi_connection.rst:40
+msgid "On the smartphone, open the Wi-Fi settings and join **WifiManager**. There is no password."
+msgstr ""
+
+#: ../../wifi_connection.rst:42
+msgid "The smartphone may say that this Wi-Fi has no internet, and it may offer to switch back to mobile data. Stay on WifiManager. Choose **Stay connected**, **Use Wi-Fi anyway**, or the closest wording on your smartphone. If the smartphone leaves WifiManager, the setup page will not open."
+msgstr ""
+
+#: ../../wifi_connection.rst:45
+msgid "2. Open the setup page"
+msgstr ""
+
+#: ../../wifi_connection.rst:47
+msgid "The smartphone sometimes opens the setup page by itself, as it does on hotel Wi-Fi. Often it does not."
+msgstr ""
+
+#: ../../wifi_connection.rst:49
+msgid "If no page appears, open Safari, Chrome, or another browser yourself. Tap the address bar at the top of the screen. That is the place where a web address is typed. Type:"
+msgstr ""
+
+#: ../../wifi_connection.rst:55
+msgid "Include ``http://``. The address ``https://192.168.4.1`` will not open the lamp. Typing the number into Google, or into the search field, searches the web and does not reach the lamp."
+msgstr ""
+
+#: ../../wifi_connection.rst:57
+msgid "The page is titled **WiFi Manager**. It lists the networks the lamp can see."
+msgstr ""
+
+#: ../../wifi_connection.rst:60
+msgid "3. Choose your home network"
+msgstr ""
+
+#: ../../wifi_connection.rst:62
+msgid "Select your home Wi-Fi from the list. If two names look alike, choose the one that does not end in 5G or 5GHz."
+msgstr ""
+
+#: ../../wifi_connection.rst:63
+msgid "Enter that network's password."
+msgstr ""
+
+#: ../../wifi_connection.rst:64
+msgid "Tap **Connect**."
+msgstr ""
+
+#: ../../wifi_connection.rst:66
+msgid "The password is saved on the lamp."
+msgstr ""
+
+#: ../../wifi_connection.rst:68
+msgid "If your network is missing, unplug the lamp, wait ten seconds, plug it in again, join **WifiManager** again, and open ``http://192.168.4.1`` again."
+msgstr ""
+
+#: ../../wifi_connection.rst:71
+msgid "4. How you know it worked"
+msgstr ""
+
+#: ../../wifi_connection.rst:73
+msgid "The lamp saves the password and restarts. **WifiManager** then disappears from the smartphone. That is the sign that the lamp has joined your Wi-Fi. Connect the smartphone to your home Wi-Fi again."
+msgstr ""
+
+#: ../../wifi_connection.rst:75
+msgid "The lamp then shows the Sun's current activity with its light. When solar activity is low, that light may be very weak, so weak that you may not see it. A brighter steady glow, or flashing, means higher activity. Wait about a minute before you judge the brightness."
+msgstr ""
+
+#: ../../wifi_connection.rst:78
+msgid "If the page does not open"
+msgstr ""
+
+#: ../../wifi_connection.rst:80
+msgid "This is the usual difficulty. The lamp's Wi-Fi has no internet, and many smartphones try to leave it."
+msgstr ""
+
+#: ../../wifi_connection.rst:82
+msgid "Try these in order:"
+msgstr ""
+
+#: ../../wifi_connection.rst:84
+msgid "Open the smartphone's Wi-Fi settings and check that **WifiManager** is still selected. If the smartphone has gone back to your home Wi-Fi, or to mobile data, join WifiManager again. Stay there even if the smartphone warns that there is no internet."
+msgstr ""
+
+#: ../../wifi_connection.rst:85
+msgid "Type the address in the address bar. On an iPhone, tap the address field at the top of Safari. On an Android smartphone, tap the address field in Chrome. The Google search box on the home screen will not reach the lamp."
+msgstr ""
+
+#: ../../wifi_connection.rst:86
+msgid "Type ``http://192.168.4.1`` exactly, including ``http://``."
+msgstr ""
+
+#: ../../wifi_connection.rst:87
+msgid "If the page still fails, turn off these settings for WifiManager, then join it again and retry the address: Private Address, Private Wi-Fi Address, Limit IP Address Tracking, Private DNS, and any VPN."
+msgstr ""
+
+#: ../../wifi_connection.rst:88
+msgid "Unplug the lamp, wait ten seconds, plug it in again, join WifiManager again, and retry while the light is still blinking."
+msgstr ""
+
+#: ../../wifi_connection.rst:89
+msgid "Try another smartphone or a tablet. Some smartphones never open this kind of page."
+msgstr ""
+
+#: ../../wifi_connection.rst:91
+msgid "A laptop can do the same job as the second smartphone: join **WifiManager**, then open ``http://192.168.4.1`` in a browser. No cable is required for that."
+msgstr ""
+
+#: ../../wifi_connection.rst:94
+msgid "Networks the lamp cannot use"
+msgstr ""
+
+#: ../../wifi_connection.rst:96
+msgid "A network that asks for a username and a password when you connect. School and office Wi-Fi often work this way."
+msgstr ""
+
+#: ../../wifi_connection.rst:97
+msgid "A network that shows a sign-in page after you connect, such as a hotel, an airport, a café, or some guest Wi-Fi. The lamp cannot fill in that page."
+msgstr ""
+
+#: ../../wifi_connection.rst:98
+msgid "A network that is 5 GHz only. The lamp does not see it."
+msgstr ""
+
+#: ../../wifi_connection.rst:100
+msgid "If your only network is one of these, use a smartphone hotspot, as follows."
+msgstr ""
+
+#: ../../wifi_connection.rst:103
+msgid "Use a smartphone's mobile internet"
+msgstr ""
+
+#: ../../wifi_connection.rst:105
+msgid "Use this when the lamp cannot join the Wi-Fi you have at home."
+msgstr ""
+
+#: ../../wifi_connection.rst:107
+msgid "You need two smartphones, or one smartphone and a tablet. One smartphone shares its mobile internet. The other smartphone, or the tablet, opens the lamp's setup page. One smartphone cannot do both jobs at the same time: while it is sharing its internet, it cannot also join WifiManager."
+msgstr ""
+
+#: ../../wifi_connection.rst:109
+msgid "On the smartphone that will share its internet:"
+msgstr ""
+
+#: ../../wifi_connection.rst:111
+msgid "Turn on the personal hotspot."
+msgstr ""
+
+#: ../../wifi_connection.rst:112
+msgid "Write down the hotspot name and password."
+msgstr ""
+
+#: ../../wifi_connection.rst:113
+msgid "Make the hotspot visible to the lamp. On an iPhone, open **Settings**, then **Personal Hotspot**, and turn on **Maximize Compatibility**. On an Android smartphone, if the hotspot settings offer a band, choose **2.4 GHz**."
+msgstr ""
+
+#: ../../wifi_connection.rst:114
+msgid "Leave the hotspot on, and leave mobile data on. On this smartphone, do not join WifiManager."
+msgstr ""
+
+#: ../../wifi_connection.rst:116
+msgid "On the other smartphone, or on the tablet:"
+msgstr ""
+
+#: ../../wifi_connection.rst:118
+msgid "Join **WifiManager** and stay on it."
+msgstr ""
+
+#: ../../wifi_connection.rst:119
+msgid "Open ``http://192.168.4.1`` in the address bar."
+msgstr ""
+
+#: ../../wifi_connection.rst:120
+msgid "Select the hotspot name, enter the hotspot password, and tap **Connect**."
+msgstr ""
+
+#: ../../wifi_connection.rst:122
+msgid "Setup is finished when **WifiManager** disappears from the second smartphone. That smartphone can then leave WifiManager. Leave the hotspot running. That hotspot is the lamp's connection to the internet. When solar activity is low, the lamp's light may be very weak."
+msgstr ""
+
+#: ../../wifi_connection.rst:125
+msgid "Choose a different network later"
+msgstr ""
+
+#: ../../wifi_connection.rst:127
+msgid "Turn off the Wi-Fi network the lamp is using now, so the lamp cannot rejoin it. If the lamp is using a hotspot, turn that hotspot off."
+msgstr ""
+
+#: ../../wifi_connection.rst:128
+msgid "Unplug the lamp, wait a few seconds, and plug it in again."
+msgstr ""
+
+#: ../../wifi_connection.rst:129
+msgid "When the light blinks, **WifiManager** appears again. Repeat the steps above."
+msgstr ""
+
+#: ../../wifi_connection.rst:132
+msgid "If something else goes wrong"
+msgstr ""
+
+#: ../../wifi_connection.rst:134
+msgid "The light never blinks, and WifiManager never appears: unplug the lamp, try another USB charger, and wait. The lamp has to be running before setup can start. A very weak light, or no visible light, can also mean the lamp is already connected and solar activity is low."
+msgstr ""
+
+#: ../../wifi_connection.rst:135
+msgid "The setup page lists no networks: move the lamp closer to the router, unplug it for ten seconds, plug it in, and open ``http://192.168.4.1`` again."
+msgstr ""
+
+#: ../../wifi_connection.rst:136
+msgid "The page says the password was wrong, or the light keeps blinking: check the password and try again. The lamp keeps the password only after it has joined the network."
+msgstr ""
+
+#: ../../wifi_connection.rst:137
+msgid "The lamp has joined, but it does not follow the Sun's activity: check that the Wi-Fi it joined has internet. Your smartphone can be on your usual Wi-Fi. It does not need to stay on WifiManager. When solar activity is low, a very weak light is normal."
 msgstr ""
