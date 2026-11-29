@@ -133,13 +133,38 @@ def write_catalog(catalog_dir, catalog):
     path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def read_docs_release(root):
+    path = Path(root) / "docs" / "conf.py"
+    if not path.is_file():
+        fail("docs/conf.py is missing")
+    found = None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if stripped.startswith("release") and "=" in stripped:
+            raw = stripped.split("=", 1)[1].strip()
+            if raw.startswith(("'", '"')):
+                found = ast.literal_eval(raw)
+    if not isinstance(found, str) or not found:
+        fail("docs/conf.py has no release")
+    return found
+
+
 def release_notes(item):
     notes = item.get("notes") or {}
     english = notes.get("en") or ""
     german = notes.get("de") or ""
     if not english or not german:
         fail("release %s has no English and German notes" % item.get("version"))
-    return "Solar Flare Alert %s\n\n%s\n\n%s\n" % (item["version"], english, german)
+    version = item["version"]
+    return (
+        "Solar Flare Alert %s\n\n"
+        "%s\n\n"
+        "%s\n\n"
+        "The user guide for this release has the same version, %s. "
+        "It is the documentation in this tag.\n\n"
+        "Die Anleitung zu dieser Version hat dieselbe Nummer, %s. "
+        "Sie ist die Dokumentation in diesem Tag.\n"
+    ) % (version, english, german, version, version)
 
 
 def lookup_tag(tag, catalog_dir):
@@ -151,6 +176,9 @@ def lookup_tag(tag, catalog_dir):
     item = find_release(load_catalog(catalog_dir), version)
     if item is None:
         fail("tag %s has no entry in versions.json" % tag)
+    guide = read_docs_release(Path(catalog_dir).resolve().parent)
+    if guide != version:
+        fail("the user guide says %s, and the tag is %s" % (guide, version))
     return item
 
 
@@ -163,6 +191,11 @@ def cut(version, note_en, note_de, source, catalog_dir, allow_dirty):
     recorded = read_version(source)
     if recorded != version:
         fail("version.py says %s, not %s" % (recorded, version))
+    guide_path = Path(catalog_dir).resolve().parent / "docs" / "conf.py"
+    if guide_path.is_file():
+        guide = read_docs_release(guide_path.parent.parent)
+        if guide != version:
+            fail("the user guide says %s, not %s" % (guide, version))
     names = program_files(source)
     paths = [source / name for name in names]
     if not allow_dirty:

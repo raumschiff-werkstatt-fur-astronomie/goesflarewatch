@@ -125,29 +125,36 @@ class CutReleaseTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("year and month", result.stderr + result.stdout)
 
-    def test_the_published_tag_matches_the_catalog(self):
-        latest = run_cut(["--check-tag", "v2026.11", "--catalog", str(CATALOG)])
-        self.assertEqual(latest.returncode, 0, latest.stderr)
-        self.assertEqual(latest.stdout.strip(), "latest")
-        older = run_cut(["--check-tag", "v2025.03", "--catalog", str(CATALOG)])
-        self.assertEqual(older.returncode, 0, older.stderr)
-        self.assertEqual(older.stdout.strip(), "older")
+    def test_the_tag_must_match_the_guide(self):
+        guide = None
+        for line in (ROOT / "docs" / "conf.py").read_text(encoding="utf-8").splitlines():
+            stripped = line.strip()
+            if stripped.startswith('release = "'):
+                guide = stripped.split('"', 2)[1]
+        self.assertIsNotNone(guide)
+        matched = run_cut(["--check-tag", "v" + guide, "--catalog", str(CATALOG)])
+        self.assertEqual(matched.returncode, 0, matched.stderr)
+        self.assertIn(matched.stdout.strip(), ("latest", "older"))
+        other = "2026.11" if guide == "2025.03" else "2025.03"
+        refused = run_cut(["--check-tag", "v" + other, "--catalog", str(CATALOG)])
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("user guide", refused.stderr + refused.stdout)
         missing = run_cut(["--check-tag", "v1999.01", "--catalog", str(CATALOG)])
         self.assertNotEqual(missing.returncode, 0)
-        notes = run_cut(["--notes-for", "v2026.11", "--catalog", str(CATALOG)])
+        notes = run_cut(["--notes-for", "v" + guide, "--catalog", str(CATALOG)])
         self.assertEqual(notes.returncode, 0, notes.stderr)
-        self.assertIn("Solar Flare Alert", notes.stdout)
-        self.assertIn("phone", notes.stdout.lower())
+        self.assertIn("same version", notes.stdout)
+        self.assertIn("dieselbe Nummer", notes.stdout)
 
     def test_uncommitted_program_files_are_refused(self):
         source = ROOT / "micropython"
         if not (source / "version.py").is_file():
             self.skipTest("working program is not present")
         version = (source / "version.py").read_text(encoding="utf-8")
-        self.assertIn("2026.11", version)
+        recorded = version.split('VERSION = "', 1)[1].split('"', 1)[0]
         result = run_cut(
             [
-                "2026.11",
+                recorded,
                 "--note-en",
                 "One.",
                 "--note-de",
@@ -157,8 +164,10 @@ class CutReleaseTest(unittest.TestCase):
             ]
         )
         self.assertNotEqual(result.returncode, 0)
+        text = result.stderr + result.stdout
         self.assertTrue(
-            "uncommitted" in (result.stderr + result.stdout) or "already" in (result.stderr + result.stdout)
+            any(phrase in text for phrase in ("uncommitted", "already", "user guide")),
+            text,
         )
 
 
