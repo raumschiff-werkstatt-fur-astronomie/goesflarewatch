@@ -30,8 +30,8 @@ author = "André Csillaghy"
 
 # The program version this guide describes. A release tag vYYYY.MM must use
 # the same number. There is no separate documentation edition.
-version = "2025.03"
-release = "2025.03"
+version = "2026.11"
+release = "2026.11"
 
 
 # -- General configuration ---------------------------------------------------
