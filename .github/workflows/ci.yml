@@ -22,4 +22,4 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Check the release catalog
-        run: python3 -m unittest tests/test_pack_lamp_site.py tests/test_lamp_setup.py
+        run: python3 -m unittest tests/test_pack_lamp_site.py tests/test_lamp_setup.py tests/test_wifi_setup.py tests/test_cut_release.py
