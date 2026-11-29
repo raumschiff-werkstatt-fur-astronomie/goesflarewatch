@@ -4,12 +4,13 @@
 # May 22 many changes for the ECSITE conference 2022
 # Nov 22 many changes for support of the LED_STRIP
 # Updated in March 2025 to use an improved Wi-Fi Manager ACs
+# November 2026: the phone setup page is part of this program.
 
 """
 This is the main micropython program that runs on the ESP32 microprocessor.
 
 It needs the boot.py program that will call it, and collaborates
-with the wifi manager that handles the connection to a specific access point
+with the setup page that handles the connection to a specific access point
 """
 
 # TODO Now the new wifi_manager is included, needs testing with a new esp32 to see if it works better
@@ -34,7 +35,7 @@ import sys  # noqa: F401 - used by MicroPython runtime
 
 # sys.path.append('/libs/micropython-wifi_manager')  # Add the submodule path
 
-from wifi_manager import WifiManager  # noqa: E402
+from wifi_setup import WifiSetup  # noqa: E402
 
 
 ###################################
@@ -259,11 +260,11 @@ if LED_STRIP_MODE:
 
 def do_connect():
     """
-    Connects to the network using the Wi-Fi Manager.
-    If no network is found, it starts an Access Point for configuration.
+    Connects to the saved Wi-Fi network.
+    If that fails, the lamp opens its own network so a phone can choose one.
     """
 
-    wlan = WifiManager(authmode=0, debug=DEBUG)
+    wlan = WifiSetup(debug=DEBUG)
     # makes the LED blink
     set_leds(freq=1)
     wlan.connect()  # ✅ Updated to use new Wi-Fi Manager
