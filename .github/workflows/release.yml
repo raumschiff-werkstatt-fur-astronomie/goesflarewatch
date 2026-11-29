@@ -1,5 +1,5 @@
-# A tag vYYYY.MM publishes the catalog entry of that month.
-# The tag does not build a new program. The program was frozen before the tag.
+# A tag vYYYY.MM publishes one release: the program and the user guide of that month.
+# The tag is refused when docs/conf.py names a different version.
 
 name: Software release
 

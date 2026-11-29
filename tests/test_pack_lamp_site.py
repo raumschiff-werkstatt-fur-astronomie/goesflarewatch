@@ -56,7 +56,7 @@ class PackLampSiteTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as source, tempfile.TemporaryDirectory() as dest:
             shutil.copytree(TOOLS, source, dirs_exist_ok=True)
             cache = Path(source) / "versions" / "2026.11" / "__pycache__"
-            cache.mkdir()
+            cache.mkdir(exist_ok=True)
             (cache / "wifi_setup.cpython-315.pyc").write_bytes(b"\x00")
             result = pack(source, dest)
             self.assertEqual(result.returncode, 0, result.stderr)

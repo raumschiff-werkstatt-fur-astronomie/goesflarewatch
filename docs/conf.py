@@ -28,8 +28,10 @@ project = "Solar Flare Alert Lamp"
 copyright = "Raumschiff 2026"
 author = "André Csillaghy"
 
-# The full version, including alpha/beta/rc tags
-release = "0.2"
+# The program version this guide describes. A release tag vYYYY.MM must use
+# the same number. There is no separate documentation edition.
+version = "2025.03"
+release = "2025.03"
 
 
 # -- General configuration ---------------------------------------------------
